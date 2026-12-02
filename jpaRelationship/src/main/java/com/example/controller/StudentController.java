@@ -1,6 +1,9 @@
 package com.example.controller;
+
 import com.example.entity.Student;
 import com.example.services.StudentServices;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -8,22 +11,24 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/student")
 public class StudentController {
 
-    public final StudentServices studServ;
+    private final StudentServices studServ;
 
-    public StudentController(StudentServices studServ){
-        this.studServ =studServ;
+    public StudentController(StudentServices studServ) {
+        this.studServ = studServ;
     }
 
     @PostMapping("/{dept_id}")
-    public ResponseEntity<String>createStudent(@RequestBody Student student , @PathVariable long dept_id){
-        studServ.createStudent(student , dept_id);
-        return ResponseEntity.ok("done");
+    public ResponseEntity<String> createStudent(@Valid @RequestBody Student student,
+                                                @PathVariable("dept_id") long departmentId) {
+        studServ.createStudent(student, departmentId);
+        return ResponseEntity.status(HttpStatus.CREATED).body("Student created successfully");
     }
 
     @PostMapping("/withDepartment")
-    public ResponseEntity<String>createStudent(@RequestBody Student student ,@RequestParam String deptName ){
-        studServ.createStudent(student , deptName);
-        return ResponseEntity.ok("done");
+    public ResponseEntity<String> createStudentWithDepartment(@Valid @RequestBody Student student,
+                                                              @RequestParam String deptName) {
+        studServ.createStudent(student, deptName);
+        return ResponseEntity.status(HttpStatus.CREATED).body("Student and department created successfully");
     }
 
 }

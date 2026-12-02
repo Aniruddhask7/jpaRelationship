@@ -5,45 +5,43 @@ import com.example.entity.Student;
 import com.example.repositery.DepartmentRepository;
 import com.example.repositery.StudentRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class StudentServices {
 
-    public StudentRepository studentRepository;
-    public DepartmentRepository departmentRepository;
-    public StudentServices(StudentRepository studentRepository , DepartmentRepository departmentRepository){
+    private final StudentRepository studentRepository;
+    private final DepartmentRepository departmentRepository;
+
+    public StudentServices(StudentRepository studentRepository, DepartmentRepository departmentRepository) {
         this.studentRepository = studentRepository;
         this.departmentRepository = departmentRepository;
     }
 
 
     @Transactional
-    public void createStudent(Student student , long dept_id){
-//        studentRepository.save(student);  we directly nott create the student services firstly we add the
-//        departmentid thi that field then we creates student service
-
-        Department department = departmentRepository.getDepartmentById(dept_id);
-
-
+    public void createStudent(Student student, long departmentId) {
+        Department department = departmentRepository.getDepartmentById(departmentId);
+        if (department == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                    "Department not found: " + departmentId);
+        }
         student.setDepartment(department);
-
         studentRepository.save(student);
     }
 
-
-
     @Transactional
-    public void createStudent(Student student , String deptName){
+    public void createStudent(Student student, String deptName) {
+        if (deptName == null || deptName.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Department name must not be blank");
+        }
         Department department = new Department();
-
         department.setName(deptName);
-
         departmentRepository.save(department);
         student.setDepartment(department);
-
         studentRepository.save(student);
-
     }
 
 }
