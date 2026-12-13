@@ -5,6 +5,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public class StudentRepository {
 
@@ -13,5 +15,12 @@ public class StudentRepository {
 
     public void save(Student student){
         entityManager.persist(student);
+    }
+
+
+    public List<Student> getAllStudents(){
+        return entityManager
+                .createQuery("select s from Student s left join fetch s.department order by s.id", Student.class)
+                .getResultList();
     }
 }

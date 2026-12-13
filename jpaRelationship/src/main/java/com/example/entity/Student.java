@@ -1,5 +1,6 @@
 package com.example.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -19,8 +20,9 @@ import lombok.Setter;
 public class Student {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+
 
     @NotBlank
     private String name;
@@ -28,6 +30,17 @@ public class Student {
 
     @ManyToOne
     @JoinColumn(name = "dept_id")
+    @JsonIgnoreProperties("students")
     private Department department;
+
+
+
+
+//    public void addDepartment(Department department){
+//        this.department = department;
+//        this.department.getStudents().add(this);
+//    }
+
+
 
 }

@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/student")
 public class StudentController {
@@ -26,9 +28,15 @@ public class StudentController {
 
     @PostMapping("/withDepartment")
     public ResponseEntity<String> createStudentWithDepartment(@Valid @RequestBody Student student,
+                                                              @RequestParam long deptId,
                                                               @RequestParam String deptName) {
-        studServ.createStudent(student, deptName);
+        studServ.createStudent(student, deptId, deptName);
         return ResponseEntity.status(HttpStatus.CREATED).body("Student and department created successfully");
+    }
+
+    @GetMapping
+    public List<Student> getAllStudents(){
+        return studServ.getAllStudents();
     }
 
 }

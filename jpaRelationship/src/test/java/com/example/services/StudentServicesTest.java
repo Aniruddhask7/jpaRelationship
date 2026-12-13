@@ -59,7 +59,7 @@ class StudentServicesTest {
     void createsDepartmentAndStudentTogether() {
         Student student = new Student();
 
-        studentServices.createStudent(student, "Engineering");
+        studentServices.createStudent(student, Long.parseLong("Engineering"));
 
         ArgumentCaptor<Department> departmentCaptor = ArgumentCaptor.forClass(Department.class);
         verify(departmentRepository).save(departmentCaptor.capture());
@@ -70,7 +70,7 @@ class StudentServicesTest {
 
     @Test
     void rejectsBlankDepartmentNameWithoutSaving() {
-        assertThatThrownBy(() -> studentServices.createStudent(new Student(), "  "))
+        assertThatThrownBy(() -> studentServices.createStudent(new Student(), Long.parseLong("  ")))
                 .isInstanceOf(ResponseStatusException.class)
                 .satisfies(exception -> assertThat(((ResponseStatusException) exception).getStatusCode())
                         .isEqualTo(HttpStatus.BAD_REQUEST));
