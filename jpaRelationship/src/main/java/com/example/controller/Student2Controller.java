@@ -16,19 +16,18 @@ public class Student2Controller {
     }
 
 
-    @PostMapping
-    public ResponseEntity<String>createStudent2(@RequestBody Student2 student2){
-        student2Services.createStudent2(student2);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body("Student2 created successfully");
-    }
-
-
 
     @PostMapping("/{studentId}/course/{courseId}")
     public ResponseEntity<String> enroll(@PathVariable long studentId, @PathVariable long courseId) {
         student2Services.enroll(studentId, courseId);
         return ResponseEntity.status(HttpStatus.CREATED).body("Student enrolled in course");
+    }
+
+       @PostMapping
+    public ResponseEntity<String>createStudent2(@RequestBody Student2 student2){
+        student2Services.createStudent2(student2);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body("Student2 created successfully");
     }
 
 
