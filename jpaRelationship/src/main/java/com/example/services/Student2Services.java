@@ -22,10 +22,6 @@ public class Student2Services {
     }
 
 
-    @Transactional
-    public void createStudent2(Student2 student2){
-        student2Repository.save(student2);
-    }
 
 
     @Transactional
@@ -38,6 +34,12 @@ public class Student2Services {
         }
 
         student.addCourse(course);     // no save() needed, the transaction writes it on commit
+    }
+
+
+      @Transactional
+    public void createStudent2(Student2 student2){
+        student2Repository.save(student2);
     }
 
 
